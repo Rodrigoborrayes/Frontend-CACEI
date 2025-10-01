@@ -1,0 +1,112 @@
+:root {
+  --bg: #FFFFFF;
+  --card: #FFFFFF;
+  --muted: #6b7280;
+  --accent: #4FC3F7;
+  --ok: #35b36e;
+  --warn: #ffcc00;
+  --err: #ff6b6b;
+  --text: #0f1724;
+  --input: #f8fbff;
+  --border: #E0E0E0;
+}
+
+/* Reset y básicos */
+* { box-sizing: border-box; }
+body { margin:0; font-family: Inter, system-ui, Arial; background: var(--bg); color: var(--text); }
+a { color: var(--accent); text-decoration: none; }
+
+/* Contenedor general */
+.container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.header { display:flex; gap:16px; align-items:center; justify-content:space-between; margin-bottom:24px; }
+.nav a { margin-right: 12px; font-weight: 600; }
+
+/* Tarjetas y grids */
+.card { 
+  background: var(--card); 
+  border:1px solid var(--border); 
+  border-radius:16px; 
+  padding:16px; 
+  box-shadow: 0 10px 30px rgba(0,0,0,.25); 
+}
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+
+/* Botones */
+.btn { 
+  padding:10px 14px; 
+  border:1px solid var(--border); 
+  border-radius:10px; 
+  background:#18223a; 
+  color:var(--text); 
+  cursor:pointer; 
+  font-weight:600; 
+}
+.btn.primary { background: var(--accent); color:#061126; }
+.btn.ghost { background: transparent; }
+
+/* Badges / etiquetas */
+.badge { 
+  padding:4px 8px; 
+  border-radius:999px; 
+  font-size:12px; 
+  border:1px solid var(--border); 
+  color: var(--muted); 
+}
+.badge.ok { color: var(--ok); border-color: var(--ok); }
+.badge.warn { color: var(--warn); border-color: var(--warn); }
+.badge.err { color: var(--err); border-color: var(--err); }
+
+/* Inputs y textareas */
+.input, .textarea { 
+  width: 100%; 
+  padding: 10px 12px; 
+  background: var(--input); 
+  color: var(--text); 
+  border:1px solid var(--border); 
+  border-radius:10px; 
+}
+.textarea { min-height: 90px; resize: vertical; }
+.label { font-size: 12px; color: var(--muted); margin-bottom: 6px; display:block; }
+
+/* Filas de dos columnas */
+.row { display:grid; grid-template-columns: 1fr 1fr; gap:12px; }
+
+/* Modal (formulario) */
+.dialog-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000; /* encima de todo */
+}
+
+.dialog {
+  background: var(--card); /* fondo blanco */
+  border-radius: 16px;
+  padding: 24px;
+  width: min(680px, 92vw);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+}
+
+/* Mensajes vacíos / loading */
+.empty { 
+  padding:24px; 
+  text-align:center; 
+  border:1px dashed var(--border); 
+  border-radius:12px; 
+  color: var(--muted); 
+}
+
+/* Errores de formulario */
+.error { 
+  font-size: 12px; 
+  color: var(--err); 
+  margin-top: 4px; 
+}
+
+/* Footer */
+footer { margin-top:32px; text-align:center; color: var(--muted); font-size: 12px; }
